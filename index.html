@@ -3,36 +3,110 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Project Under Development</title>
-
-    <style>
-        body{
-            margin:0;
-            height:100vh;
-            display:flex;
-            justify-content:center;
-            align-items:center;
-            font-family:Arial,sans-serif;
-            background:#111827;
-            color:white;
-            text-align:center;
-        }
-
-        h1{
-            margin-bottom:10px;
-        }
-
-        p{
-            color:#cbd5e1;
-        }
-    </style>
+    <title>Productivity Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Font Awesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 </head>
 <body>
+    <div id="dynamic-bg"></div>
+    <div class="container">
+        <!-- Top Bar: Date, Time, Weather, Theme -->
+        <header class="top-bar">
+            <div class="datetime">
+                <div id="time-display">--:--:--</div>
+                <div id="date-display">--/--/----</div>
+            </div>
+            <div class="weather-widget" id="weather-widget">
+                <div class="weather-loading">Loading weather...</div>
+            </div>
+            <button id="theme-btn" title="Toggle Theme"><i class="fas fa-moon"></i></button>
+        </header>
 
-<div>
-    <h1>🚧 Project Loading</h1>
+        <!-- Main Dashboard View -->
+        <main id="dashboard-view" class="active-view">
+            <h1>My Dashboard</h1>
+            <div class="cards-grid">
+                <div class="card" data-target="todo-view">
+                    <i class="fas fa-tasks fa-3x"></i>
+                    <h2>Todo List</h2>
+                </div>
+                <div class="card" data-target="planner-view">
+                    <i class="fas fa-calendar-alt fa-3x"></i>
+                    <h2>Daily Planner</h2>
+                </div>
+                <div class="card" data-target="goals-view">
+                    <i class="fas fa-bullseye fa-3x"></i>
+                    <h2>Daily Goals</h2>
+                </div>
+                <div class="card" data-target="pomodoro-view">
+                    <i class="fas fa-stopwatch fa-3x"></i>
+                    <h2>Pomodoro Timer</h2>
+                </div>
+                <div class="card" data-target="quote-view">
+                    <i class="fas fa-quote-left fa-3x"></i>
+                    <h2>Motivation Quote</h2>
+                </div>
+            </div>
+        </main>
 
-</div>
+        <!-- Feature Views -->
+        <section id="todo-view" class="feature-view">
+            <button class="back-btn"><i class="fas fa-arrow-left"></i> Back</button>
+            <h2>Todo List</h2>
+            <div class="input-group">
+                <input type="text" id="taskInput" placeholder="Add a new task...">
+                <button id="addTaskBtn">Add</button>
+            </div>
+            <ul id="taskList"></ul>
+        </section>
 
+        <section id="planner-view" class="feature-view">
+            <button class="back-btn"><i class="fas fa-arrow-left"></i> Back</button>
+            <h2>Daily Planner</h2>
+            <div class="planner-controls">
+                <button id="clearPlannerBtn">Clear All</button>
+            </div>
+            <div id="plannerList"></div>
+        </section>
+
+        <section id="goals-view" class="feature-view">
+            <button class="back-btn"><i class="fas fa-arrow-left"></i> Back</button>
+            <h2>Daily Goals</h2>
+            <p id="goalProgress" class="progress-text">0 of 0 completed</p>
+            <div class="input-group">
+                <input type="text" id="goalInput" placeholder="Add a new goal...">
+                <button id="addGoalBtn">Add</button>
+            </div>
+            <ul id="goalList"></ul>
+        </section>
+
+        <section id="pomodoro-view" class="feature-view">
+            <button class="back-btn"><i class="fas fa-arrow-left"></i> Back</button>
+            <h2>Pomodoro Timer</h2>
+            <div class="timer-container">
+                <h3 id="sessionType">Work Session</h3>
+                <div id="timerDisplay">25:00</div>
+                <div class="timer-controls">
+                    <button id="startTimerBtn">Start</button>
+                    <button id="pauseTimerBtn">Pause</button>
+                    <button id="resetTimerBtn">Reset</button>
+                </div>
+            </div>
+        </section>
+
+        <section id="quote-view" class="feature-view">
+            <button class="back-btn"><i class="fas fa-arrow-left"></i> Back</button>
+            <h2>Motivation Quote</h2>
+            <div class="quote-container">
+                <p id="quoteText">"Loading quote..."</p>
+                <p id="quoteAuthor">-</p>
+                <button id="newQuoteBtn">Get New Quote</button>
+            </div>
+        </section>
+
+    </div>
+
+    <script src="script.js"></script>
 </body>
 </html>
